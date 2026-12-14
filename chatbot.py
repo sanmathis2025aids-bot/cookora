@@ -194,7 +194,9 @@ def chat():
             "Gemini client is unavailable because GEMINI_API_KEY is unset or empty. "
             "The key value was not logged."
         )
-        return jsonify({"error": "GEMINI_API_KEY is missing. Add it to the project .env file."}), 503
+        return jsonify({
+            "error": "GEMINI_API_KEY is missing. Set it in the backend service's Environment settings."
+        }), 503
 
     data = request.get_json(silent=True)
     if not isinstance(data, dict) or not isinstance(data.get("messages"), list):
