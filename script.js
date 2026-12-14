@@ -1,4 +1,7 @@
-const CHAT_API_URL = "/chat";
+const API_BASE_URL = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://127.0.0.1:5000"
+    : "https://cookora-api.onrender.com";
+const CHAT_API_URL = `${API_BASE_URL}/chat`;
 const MAX_HISTORY_MESSAGES = 40;
 
 const form = document.getElementById("chatForm");
@@ -68,7 +71,7 @@ async function updateBackendStatus() {
     let online = false;
 
     try {
-        const response = await fetch("/health");
+        const response = await fetch(`${API_BASE_URL}/health`);
         online = response.ok;
     } catch (error) {
         console.info("Cookora backend is not available yet.");

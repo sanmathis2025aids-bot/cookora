@@ -1,13 +1,14 @@
 # Cookora
 
-This repository contains the static Cookora frontend for GitHub Pages. The
-GitHub Actions workflow deploys the site whenever changes are pushed to `main`.
+Cookora's frontend is published to GitHub Pages by the workflow in
+`.github/workflows/pages.yml`. The Flask/Gemini API can be deployed separately
+to Render from `render.yaml`.
 
-GitHub Pages does not run the Flask backend. The interface will load, but the
-chat and backend health check need a separately hosted `/chat` and `/health`
-service to work. No backend code or environment files are included in this
-static-site repository.
+To deploy the backend, create a Render Blueprint from this repository and set
+`GEMINI_API_KEY` as a secret environment variable for the `cookora-api` service.
+Never commit `.env` files or API keys. The frontend is configured to call
+`https://cookora-api.onrender.com`; if Render assigns a different service URL,
+update `API_BASE_URL` in `script.js` and redeploy the Pages site.
 
-After creating a public GitHub repository from this folder and pushing to
-`main`, the Pages workflow publishes the site. Its URL is shown under the
-repository's **Settings → Pages** and in the workflow run.
+GitHub Pages hosts only static files. Chat requires the separately deployed
+Flask service to be running with a valid Gemini API key.
