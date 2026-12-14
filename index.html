@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F5E8DC">
+    <meta name="description" content="Cookora helps you turn your kitchen ingredients into delicious meals.">
+    <title>Cookora — Your personal cooking assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=18">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="appSidebar" aria-label="Chat navigation">
+            <a class="brand" href="#" aria-label="Cookora home">
+                <span class="sidebar-mascot-frame" aria-hidden="true">
+                    <img src="chef-mascot.png" alt="">
+                </span>
+                <span class="brand-copy">
+                    <span class="brand-title">Cookora</span>
+                    <small>Cook · Explore · Enjoy ♡</small>
+                </span>
+            </a>
+
+            <button class="new-chat-button" id="newChatButton" type="button">
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                New chat
+                <span class="shortcut">Ctrl K</span>
+            </button>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">YOUR KITCHEN</p>
+                <button class="history-item active" type="button" aria-current="page">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4.5 5.5h11m-11 4h11m-11 4h7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    <span>Cooking conversation</span>
+                </button>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="model-card">
+                    <span class="model-icon" aria-hidden="true">✦</span>
+                    <span><strong>Cookora</strong><small id="connectionStatus">Checking connection...</small></span>
+                    <span class="status-dot checking" data-backend-status aria-label="Checking connection"></span>
+                </div>
+                <p class="sidebar-note">Powered by Gemini</p>
+            </div>
+        </aside>
+        <button class="sidebar-scrim" id="sidebarScrim" type="button" aria-label="Close navigation" hidden></button>
+
+        <main class="main-panel">
+            <header class="topbar">
+                    <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation" aria-controls="appSidebar" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                <div class="mobile-brand">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg class="chef-hat-logo" viewBox="0 0 24 24" fill="none">
+                            <path class="hat-crown" d="M5.3 12.4a4 4 0 0 1 1.1-7.8 5 5 0 0 1 8.7-1.1 4.2 4.2 0 0 1 3.6 7.8 3.8 3.8 0 0 1-1.1 1.1H5.3Z"/>
+                            <path class="hat-brim" d="M5.3 12.4h12.4v4.1a1.5 1.5 0 0 1-1.5 1.5H6.8a1.5 1.5 0 0 1-1.5-1.5v-4.1Z"/>
+                            <path class="hat-detail" d="M8.8 7.2c-.5.5-.7 1.1-.6 1.8m6.7-2.6c.5.6.7 1.3.6 2"/>
+                        </svg>
+                    </span>
+                    <span>Cookora</span>
+                </div>
+                <div class="topbar-spacer"></div>
+                <div class="model-pill"><span class="status-dot checking" data-backend-status aria-label="Checking connection"></span> Gemini <span class="model-version">Flash Lite</span></div>
+                <button class="preferences-button" id="openRecipeDialog" type="button">Find recipes</button>
+                <button class="profile-button" type="button" aria-label="User profile">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.2" fill="currentColor"/>
+                        <path d="M5.2 20c.5-3.6 3.1-5.8 6.8-5.8s6.3 2.2 6.8 5.8" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </header>
+
+            <dialog class="recipe-dialog" id="recipeDialog" aria-labelledby="recipeDialogTitle">
+                <form class="recipe-form" id="recipeForm">
+                    <div class="dialog-heading">
+                        <div>
+                            <p class="eyebrow">YOUR KITCHEN, YOUR RULES</p>
+                            <h2 id="recipeDialogTitle">Find your next recipe</h2>
+                            <p>Tell Cookora what you have and how you like to eat.</p>
+                        </div>
+                        <button class="dialog-close" id="closeRecipeDialog" type="button" aria-label="Close recipe finder">×</button>
+                    </div>
+
+                    <label class="field-label" for="ingredientsInput">Ingredients you have</label>
+                    <textarea id="ingredientsInput" rows="2" maxlength="1000" placeholder="For example: eggs, spinach, rice, tomatoes" required></textarea>
+
+                    <div class="preference-grid">
+                        <label class="field-label" for="categoryInput">Recipe category
+                            <select id="categoryInput">
+                                <option value="Any">Any category</option>
+                                <option>Breakfast</option>
+                                <option>Lunch</option>
+                                <option>Dinner</option>
+                                <option>Snacks</option>
+                                <option>Desserts</option>
+                                <option>Vegetarian</option>
+                                <option>Non-vegetarian</option>
+                            </select>
+                        </label>
+                        <label class="field-label" for="dietInput">Food preference
+                            <select id="dietInput">
+                                <option value="Any">Any</option>
+                                <option>Vegetarian</option>
+                                <option>Non-vegetarian</option>
+                            </select>
+                        </label>
+                        <label class="field-label" for="spiceInput">Spice level
+                            <select id="spiceInput">
+                                <option>Mild</option>
+                                <option selected>Medium</option>
+                                <option>Hot</option>
+                            </select>
+                        </label>
+                        <label class="field-label" for="timeInput">Available cooking time (minutes)
+                            <input id="timeInput" type="number" min="1" max="600" placeholder="Any">
+                        </label>
+                        <label class="field-label" for="servingsInput">Number of servings
+                            <input id="servingsInput" type="number" min="1" max="20" value="2" required>
+                        </label>
+                        <label class="budget-option" for="budgetInput">
+                            <input id="budgetInput" type="checkbox">
+                            Keep it budget-friendly
+                        </label>
+                    </div>
+
+                    <div class="dialog-actions">
+                        <button class="dialog-cancel" id="cancelRecipeDialog" type="button">Cancel</button>
+                        <button class="recipe-submit" type="submit">Suggest recipes</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <section class="conversation" aria-label="Conversation">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-heading">
+                        <div class="welcome-logo-frame">
+                            <img class="welcome-mascot" src="chef-mascot.png" alt="Cookora's chef mascot">
+                        </div>
+                        <div class="welcome-text">
+                            <h1 class="welcome-title">Hey Chef! 👨‍🍳</h1>
+                            <p class="welcome-subtitle" id="welcomeSubtitle" aria-label="I'm ready for your next recipe!">
+                                <span id="welcomeSubtitleText"></span><span class="welcome-cursor" aria-hidden="true"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="suggestions" aria-label="Try asking">
+                        <button class="suggestion-card" type="button" data-prompt="Suggest a quick breakfast recipe for a beginner">
+                            <span class="suggestion-image-wrap">
+                                <img class="suggestion-image" src="images/breakfast.jpg" alt="" decoding="async">
+                                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                            </span>
+                            <span class="suggestion-copy"><strong>Quick Breakfast</strong><small>Fluffy berry pancakes in 15 minutes</small></span>
+                        </button>
+                        <button class="suggestion-card" type="button" data-prompt="Suggest a budget-friendly vegetarian dinner recipe with clear, beginner-friendly steps">
+                            <span class="suggestion-image-wrap">
+                                <img class="suggestion-image" src="images/veggie-dinner.jpg" alt="" decoding="async">
+                                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                            </span>
+                            <span class="suggestion-copy"><strong>Veggie Dinner</strong><small>A colorful, satisfying veggie bowl</small></span>
+                        </button>
+                        <button class="suggestion-card" type="button" data-prompt="Give me a quick, easy garlic toast snack recipe with simple ingredients">
+                            <span class="suggestion-image-wrap">
+                                <img class="suggestion-image" src="images/easy-snacks.jpg" alt="" decoding="async">
+                                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                            </span>
+                            <span class="suggestion-copy"><strong>Easy Snacks</strong><small>A warm, crispy bite with pantry staples</small></span>
+                        </button>
+                        <button class="suggestion-card" type="button" data-prompt="Suggest an easy homemade strawberry dessert with simple ingredients and clear steps">
+                            <span class="suggestion-image-wrap">
+                                <img class="suggestion-image" src="images/sweet-treat.jpg" alt="" decoding="async">
+                                <span class="suggestion-arrow" aria-hidden="true">↗</span>
+                            </span>
+                            <span class="suggestion-copy"><strong>Sweet Treats</strong><small>A little something sweet and simple</small></span>
+                        </button>
+                    </div>
+
+                    <section class="todays-special" aria-labelledby="todaysSpecialTitle">
+                        <div class="special-copy">
+                            <p class="special-kicker">A LITTLE COOKORA FAVORITE</p>
+                            <h2 id="todaysSpecialTitle">Today's Special 🍝</h2>
+                            <h3>Quick Basil Pesto Pasta</h3>
+                            <p>Fragrant basil pesto, juicy tomatoes and a cozy bowl of pasta, made simple.</p>
+                            <button class="special-recipe-button" id="trySpecialButton" type="button" data-prompt="Give me a quick beginner-friendly basil pesto pasta recipe with cherry tomatoes, ingredient quantities, and step-by-step instructions.">
+                                Try Recipe
+                                <span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                        <img class="special-image" src="images/todays-special-pasta.jpg" alt="Basil pesto pasta with cherry tomatoes" decoding="async">
+                        <span class="special-sparkle" aria-hidden="true">✦</span>
+                    </section>
+                </div>
+                <div class="messages" id="chatBox" role="log" aria-live="polite" aria-relevant="additions text"></div>
+
+                <div class="composer-wrap">
+                    <form class="composer" id="chatForm">
+                        <label class="sr-only" for="userInput">Message Cookora</label>
+                        <div class="composer-main">
+                            <input id="attachmentInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                            <button class="attachment-button" id="attachButton" type="button" aria-label="Attach food images" title="Attach food images">
+                                <img class="attachment-mascot" src="chef-mascot.png" alt="">
+                            </button>
+                            <textarea id="userInput" rows="1" placeholder="Ask your little chef anything..." maxlength="4000"></textarea>
+                            <button class="send-button" id="sendButton" type="submit" aria-label="Send message" disabled>
+                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                    <path d="m2.8 9.1 14.4-6-4.6 14-2.2-5.7-5.7-2.3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="m10.4 11.4 4.5-4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="attachment-tray" id="attachmentTray" aria-label="Selected food images" hidden></div>
+                        <p class="attachment-error" id="attachmentError" role="status" hidden></p>
+                        <div class="composer-footer">
+                            <span class="composer-hint"><span class="sparkle-small">✦</span> Check food allergies and cook meat thoroughly.</span>
+                            <span class="char-count" id="charCount">0 / 4000</span>
+                        </div>
+                    </form>
+                </div>
+                <footer class="brand-footer">Made with <span aria-label="love">❤️</span> by Cookora</footer>
+            </section>
+        </main>
+    </div>
+    <script src="script.js?v=11"></script>
+</body>
+</html>
