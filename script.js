@@ -449,7 +449,7 @@ async function sendMessage(messageText) {
 
         const contentType = response.headers.get("content-type") || "";
         if (!contentType.toLowerCase().includes("json")) {
-            const detail = response.status === 404
+            const detail = response.status === 404 || response.status === 405
                 ? "Chat is unavailable on this GitHub Pages site because the Flask backend is not hosted here."
                 : `Cookora returned an unexpected response (HTTP ${response.status}).`;
             throw new Error(detail);
